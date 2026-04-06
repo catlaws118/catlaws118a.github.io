@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>DISTRITO OMEGA 5TO "B"</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #0a0f1c, #000000);
+      color: #00ffcc;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      border: 2px solid #00ffcc;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px #00ffcc;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #00ffcc;
+    }
+
+    #timer {
+      font-size: 2em;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px #00ffcc;
+    }
+
+    .label {
+      font-size: 0.8em;
+      color: #88ffee;
+    }
+
+    .grid-lines {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(#00ffcc22 1px, transparent 1px),
+                        linear-gradient(90deg, #00ffcc22 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-lines"></div>
+
+  <div class="container">
+    <h1>DISTRITO OMEGA 5TO "B"</h1>
+    <div id="timer">Cargando...</div>
+  </div>
+
+  <script>
+    function updateTimer() {
+      const targetDate = new Date("April 8, 2026 00:00:00").getTime();
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference <= 0) {
+        document.getElementById("timer").innerHTML = "OBJETIVO ALCANZADO";
+        return;
+      }
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((difference / (1000 * 60)) % 60);
+      const seconds = Math.floor((difference / 1000) % 60);
+
+      document.getElementById("timer").innerHTML =
+        days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+  </script>
+</body>
+</html>
